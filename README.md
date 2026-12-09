@@ -4,6 +4,8 @@ Checks Apple refurbished pages every minute and emails you through Resend while 
 
 ## Deploy
 
+Important: create a Cron Job, not a Web Service. The script is supposed to exit after each check.
+
 1. Push this folder to GitHub.
 2. In Render, choose **New > Blueprint** and select the repo.
 3. Set `RESEND_API_KEY` and `ALERT_TO`.

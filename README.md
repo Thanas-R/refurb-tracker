@@ -1,17 +1,19 @@
 # MacBook refurb stock alert
 
-Checks Apple refurbished pages every minute and emails you through Resend while a watched product is in stock. Each email includes the product name, color, price, and SKU.
+Runs as a free Render Web Service and checks Apple refurbished pages every 60 seconds. It emails you through Resend while a watched product is in stock. Each email includes the product name, color, price, and SKU.
 
 ## Deploy
-
-Important: create a Cron Job, not a Web Service. The script is supposed to exit after each check.
 
 1. Push this folder to GitHub.
 2. In Render, choose **New > Blueprint** and select the repo.
 3. Set `RESEND_API_KEY` and `ALERT_TO`.
-4. Deploy, then click **Trigger Run** to test.
+4. Deploy. The service should stay live at `/health`.
 
-`ALERT_FROM` defaults to `onboarding@resend.dev`, which can only email the Resend account owner. Render cron jobs cost from $1/month.
+If you already created the web service, change its Start Command to `python app.py` and redeploy.
+
+`ALERT_FROM` defaults to `onboarding@resend.dev`, which can only email the Resend account owner.
+
+Render free web services sleep after 15 minutes without traffic. The app pings its own `/health` every 5 minutes to stay awake. If it still sleeps, point a free uptime monitor at `/health` every 5 minutes.
 
 ## Local test
 

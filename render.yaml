@@ -1,12 +1,12 @@
 services:
-  - type: cron
+  - type: web
     name: macbook-stock-alert
     runtime: python
-    plan: 0.5c-512mb
+    plan: free
     region: oregon
-    schedule: "* * * * *"
     buildCommand: pip install -r requirements.txt
-    startCommand: python check.py
+    startCommand: python app.py
+    healthCheckPath: /health
     envVars:
       - key: RESEND_API_KEY
         sync: false
@@ -14,3 +14,7 @@ services:
         sync: false
       - key: ALERT_FROM
         value: onboarding@resend.dev
+      - key: CHECK_INTERVAL_SECONDS
+        value: 60
+      - key: KEEP_ALIVE_SECONDS
+        value: 300

@@ -1,5 +1,7 @@
 # MacBook refurb stock alert
 
+Live at https://refurb-tracker.onrender.com
+
 Runs as a free Render Web Service and checks Apple refurbished pages every 60 seconds. It emails you through Resend while a watched product is in stock. Each email includes the product name, color, price, and SKU.
 
 ## Deploy
@@ -13,7 +15,7 @@ If you already created the web service, change its Start Command to `python app.
 
 `ALERT_FROM` defaults to `onboarding@resend.dev`, which can only email the Resend account owner.
 
-Render free web services sleep after 15 minutes without traffic. The app pings its own `/health` every 5 minutes to stay awake. If it still sleeps, point a free uptime monitor at `/health` every 5 minutes.
+Render free web services sleep after 15 minutes without traffic. The app pings its own `/health` every 5 minutes, and GitHub Actions pings it every 5 minutes from outside. This keeps the service awake and wakes it if Render sleeps.
 
 ## Local test
 

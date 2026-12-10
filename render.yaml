@@ -15,6 +15,6 @@ services:
       - key: ALERT_FROM
         value: onboarding@resend.dev
       - key: CHECK_INTERVAL_SECONDS
-        value: 60
+        value: 30
       - key: KEEP_ALIVE_SECONDS
         value: 300

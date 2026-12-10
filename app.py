@@ -13,7 +13,7 @@ last_run = {"at": None, "exit_code": None}
 
 
 def scheduler() -> None:
-    interval = max(30, int(os.environ.get("CHECK_INTERVAL_SECONDS", "60")))
+    interval = max(30, int(os.environ.get("CHECK_INTERVAL_SECONDS", "30")))
     while True:
         started = time.monotonic()
         try:

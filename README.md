@@ -2,7 +2,7 @@
 
 Live at https://refurb-tracker.onrender.com
 
-Runs as a free Render Web Service and checks Apple refurbished pages every 60 seconds. It emails you through Resend while a watched product is in stock. Each email includes the product name, color, price, and SKU.
+Runs as a free Render Web Service and checks all watched Apple refurbished pages every 30 seconds. It emails you through Resend while a watched product is in stock. Each email includes the product name, color, price, and SKU.
 
 ## Deploy
 
